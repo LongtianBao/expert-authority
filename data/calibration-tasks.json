@@ -1,0 +1,494 @@
+[
+  {
+    "band": 0,
+    "domain": "math",
+    "gold": 40,
+    "id": "math-b0-i0",
+    "independent_gold": 40,
+    "index": 0,
+    "params": {
+      "k": 4,
+      "m": 7,
+      "values": [
+        6,
+        4,
+        9,
+        7,
+        2,
+        5,
+        7,
+        6,
+        9,
+        5,
+        2,
+        7,
+        3,
+        4
+      ]
+    },
+    "prompt": "A list has 14 values at positions 0..13: [6, 4, 9, 7, 2, 5, 7, 6, 9, 5, 2, 7, 3, 4]. Count the subsets of positions of size exactly 4 such that no two chosen positions are consecutive (linear: positions i and i+1; the first and last positions are not adjacent) and the sum of the chosen values is divisible by 7. Equal values at different positions are distinct. The answer is this count. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 13799500711676329003
+  },
+  {
+    "band": 0,
+    "domain": "math",
+    "gold": 53,
+    "id": "math-b0-i1",
+    "independent_gold": 53,
+    "index": 1,
+    "params": {
+      "k": 4,
+      "m": 7,
+      "values": [
+        2,
+        7,
+        5,
+        8,
+        8,
+        6,
+        2,
+        8,
+        7,
+        3,
+        6,
+        5,
+        5,
+        5
+      ]
+    },
+    "prompt": "A list has 14 values at positions 0..13: [2, 7, 5, 8, 8, 6, 2, 8, 7, 3, 6, 5, 5, 5]. Count the subsets of positions of size exactly 4 such that no two chosen positions are consecutive (linear: positions i and i+1; the first and last positions are not adjacent) and the sum of the chosen values is divisible by 7. Equal values at different positions are distinct. The answer is this count. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 2694811804803559772
+  },
+  {
+    "band": 1,
+    "domain": "math",
+    "gold": 161,
+    "id": "math-b1-i0",
+    "independent_gold": 161,
+    "index": 0,
+    "params": {
+      "k": 6,
+      "m": 11,
+      "values": [
+        2,
+        6,
+        7,
+        7,
+        3,
+        9,
+        6,
+        5,
+        4,
+        8,
+        6,
+        1,
+        2,
+        6,
+        2,
+        4,
+        3,
+        8
+      ]
+    },
+    "prompt": "A list has 18 values at positions 0..17: [2, 6, 7, 7, 3, 9, 6, 5, 4, 8, 6, 1, 2, 6, 2, 4, 3, 8]. Count the subsets of positions of size exactly 6 such that no two chosen positions are consecutive (linear: positions i and i+1; the first and last positions are not adjacent) and the sum of the chosen values is divisible by 11. Equal values at different positions are distinct. The answer is this count. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 1363408457969193493
+  },
+  {
+    "band": 1,
+    "domain": "math",
+    "gold": 139,
+    "id": "math-b1-i1",
+    "independent_gold": 139,
+    "index": 1,
+    "params": {
+      "k": 6,
+      "m": 11,
+      "values": [
+        3,
+        7,
+        1,
+        1,
+        2,
+        5,
+        9,
+        5,
+        9,
+        6,
+        6,
+        2,
+        1,
+        1,
+        8,
+        4,
+        3,
+        9
+      ]
+    },
+    "prompt": "A list has 18 values at positions 0..17: [3, 7, 1, 1, 2, 5, 9, 5, 9, 6, 6, 2, 1, 1, 8, 4, 3, 9]. Count the subsets of positions of size exactly 6 such that no two chosen positions are consecutive (linear: positions i and i+1; the first and last positions are not adjacent) and the sum of the chosen values is divisible by 11. Equal values at different positions are distinct. The answer is this count. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 12769992686131655551
+  },
+  {
+    "band": 2,
+    "domain": "math",
+    "gold": 844,
+    "id": "math-b2-i0",
+    "independent_gold": 844,
+    "index": 0,
+    "params": {
+      "k": 7,
+      "m": 13,
+      "values": [
+        6,
+        4,
+        4,
+        4,
+        8,
+        1,
+        5,
+        2,
+        3,
+        6,
+        9,
+        7,
+        8,
+        5,
+        1,
+        2,
+        4,
+        7,
+        3,
+        7,
+        7,
+        4
+      ]
+    },
+    "prompt": "A list has 22 values at positions 0..21: [6, 4, 4, 4, 8, 1, 5, 2, 3, 6, 9, 7, 8, 5, 1, 2, 4, 7, 3, 7, 7, 4]. Count the subsets of positions of size exactly 7 such that no two chosen positions are consecutive (linear: positions i and i+1; the first and last positions are not adjacent) and the sum of the chosen values is divisible by 13. Equal values at different positions are distinct. The answer is this count. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 14340000888172719854
+  },
+  {
+    "band": 2,
+    "domain": "math",
+    "gold": 855,
+    "id": "math-b2-i1",
+    "independent_gold": 855,
+    "index": 1,
+    "params": {
+      "k": 7,
+      "m": 13,
+      "values": [
+        5,
+        4,
+        9,
+        2,
+        7,
+        5,
+        6,
+        5,
+        7,
+        1,
+        9,
+        7,
+        5,
+        7,
+        6,
+        3,
+        7,
+        2,
+        8,
+        1,
+        3,
+        1
+      ]
+    },
+    "prompt": "A list has 22 values at positions 0..21: [5, 4, 9, 2, 7, 5, 6, 5, 7, 1, 9, 7, 5, 7, 6, 3, 7, 2, 8, 1, 3, 1]. Count the subsets of positions of size exactly 7 such that no two chosen positions are consecutive (linear: positions i and i+1; the first and last positions are not adjacent) and the sum of the chosen values is divisible by 13. Equal values at different positions are distinct. The answer is this count. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 2129965036988437556
+  },
+  {
+    "band": 0,
+    "domain": "schedule",
+    "gold": 104,
+    "id": "schedule-b0-i0",
+    "independent_gold": 104,
+    "index": 0,
+    "params": {
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "processing": [
+        1,
+        3,
+        2,
+        7,
+        7
+      ],
+      "weights": [
+        3,
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    "prompt": "Schedule jobs 0..4 on a single machine. All jobs are available at time 0; each is processed exactly once, nonpreemptively, and the machine never idles. Processing times by job: [1, 3, 2, 7, 7]. Weights by job: [3, 4, 1, 2, 3]. Each precedence pair [a, b] means job a must finish before job b starts: [[0, 3], [2, 3]]. C_j is the completion time of job j. The answer is the minimum possible sum of w_j*C_j. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 14811313805194736181
+  },
+  {
+    "band": 0,
+    "domain": "schedule",
+    "gold": 155,
+    "id": "schedule-b0-i1",
+    "independent_gold": 155,
+    "index": 1,
+    "params": {
+      "edges": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "processing": [
+        4,
+        5,
+        2,
+        6,
+        6
+      ],
+      "weights": [
+        5,
+        1,
+        2,
+        5,
+        2
+      ]
+    },
+    "prompt": "Schedule jobs 0..4 on a single machine. All jobs are available at time 0; each is processed exactly once, nonpreemptively, and the machine never idles. Processing times by job: [4, 5, 2, 6, 6]. Weights by job: [5, 1, 2, 5, 2]. Each precedence pair [a, b] means job a must finish before job b starts: [[1, 4], [2, 4]]. C_j is the completion time of job j. The answer is the minimum possible sum of w_j*C_j. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 2881440566682389573
+  },
+  {
+    "band": 1,
+    "domain": "schedule",
+    "gold": 362,
+    "id": "schedule-b1-i0",
+    "independent_gold": 362,
+    "index": 0,
+    "params": {
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "processing": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        6,
+        1
+      ],
+      "weights": [
+        1,
+        5,
+        4,
+        5,
+        5,
+        3,
+        5
+      ]
+    },
+    "prompt": "Schedule jobs 0..6 on a single machine. All jobs are available at time 0; each is processed exactly once, nonpreemptively, and the machine never idles. Processing times by job: [3, 4, 3, 4, 4, 6, 1]. Weights by job: [1, 5, 4, 5, 5, 3, 5]. Each precedence pair [a, b] means job a must finish before job b starts: [[0, 2], [1, 3], [2, 6], [3, 5]]. C_j is the completion time of job j. The answer is the minimum possible sum of w_j*C_j. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 11407796675039941228
+  },
+  {
+    "band": 1,
+    "domain": "schedule",
+    "gold": 298,
+    "id": "schedule-b1-i1",
+    "independent_gold": 298,
+    "index": 1,
+    "params": {
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "processing": [
+        1,
+        3,
+        6,
+        5,
+        3,
+        6,
+        1
+      ],
+      "weights": [
+        5,
+        3,
+        5,
+        5,
+        3,
+        2,
+        4
+      ]
+    },
+    "prompt": "Schedule jobs 0..6 on a single machine. All jobs are available at time 0; each is processed exactly once, nonpreemptively, and the machine never idles. Processing times by job: [1, 3, 6, 5, 3, 6, 1]. Weights by job: [5, 3, 5, 5, 3, 2, 4]. Each precedence pair [a, b] means job a must finish before job b starts: [[0, 4], [1, 2], [2, 5], [2, 6]]. C_j is the completion time of job j. The answer is the minimum possible sum of w_j*C_j. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 13592040220906017745
+  },
+  {
+    "band": 2,
+    "domain": "schedule",
+    "gold": 389,
+    "id": "schedule-b2-i0",
+    "independent_gold": 389,
+    "index": 0,
+    "params": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "processing": [
+        7,
+        6,
+        5,
+        5,
+        5,
+        7,
+        2,
+        1,
+        2
+      ],
+      "weights": [
+        5,
+        1,
+        1,
+        3,
+        3,
+        2,
+        2,
+        5,
+        4
+      ]
+    },
+    "prompt": "Schedule jobs 0..8 on a single machine. All jobs are available at time 0; each is processed exactly once, nonpreemptively, and the machine never idles. Processing times by job: [7, 6, 5, 5, 5, 7, 2, 1, 2]. Weights by job: [5, 1, 1, 3, 3, 2, 2, 5, 4]. Each precedence pair [a, b] means job a must finish before job b starts: [[0, 1], [0, 2], [1, 3], [2, 4], [4, 5], [6, 7]]. C_j is the completion time of job j. The answer is the minimum possible sum of w_j*C_j. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 5812980905235468076
+  },
+  {
+    "band": 2,
+    "domain": "schedule",
+    "gold": 284,
+    "id": "schedule-b2-i1",
+    "independent_gold": 284,
+    "index": 1,
+    "params": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "processing": [
+        4,
+        1,
+        4,
+        2,
+        3,
+        3,
+        1,
+        6,
+        6
+      ],
+      "weights": [
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        1,
+        4,
+        1
+      ]
+    },
+    "prompt": "Schedule jobs 0..8 on a single machine. All jobs are available at time 0; each is processed exactly once, nonpreemptively, and the machine never idles. Processing times by job: [4, 1, 4, 2, 3, 3, 1, 6, 6]. Weights by job: [4, 4, 2, 1, 3, 3, 1, 4, 1]. Each precedence pair [a, b] means job a must finish before job b starts: [[0, 1], [0, 5], [3, 4], [4, 5], [5, 6], [5, 7]]. C_j is the completion time of job j. The answer is the minimum possible sum of w_j*C_j. Do not use tools. Keep reasoning brief (at most 120 words). Return ONLY a JSON object {\"answer\": integer, \"certificate\": string} with no code fences and no other text.",
+    "seed": 13026333772143589217
+  }
+]

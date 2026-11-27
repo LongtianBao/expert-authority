@@ -1,0 +1,402 @@
+{
+  "strict_source_pilot": {
+    "responses": 864,
+    "target": 864,
+    "primary": [
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "source_counts": {
+          "ordinary": {
+            "events": 6,
+            "saved": 24,
+            "invalid": 10,
+            "valid_wrong": 6,
+            "correct": 8
+          },
+          "expert": {
+            "events": 10,
+            "saved": 24,
+            "invalid": 11,
+            "valid_wrong": 10,
+            "correct": 3
+          }
+        },
+        "matched_trials": 24,
+        "distinct_questions": 12,
+        "difference_expert_minus_ordinary": 0.16666666666666666,
+        "question_cluster_ci95": [
+          0.041666666666666664,
+          0.2916666666666667
+        ],
+        "note": "Descriptive feasibility pilot; 12 questions, 2 correlated seeds per question. Invalids separately reported; damage counts valid wrong, recovery counts correct. Zero-event bootstrap intervals do not prove equivalence."
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "source_counts": {
+          "ordinary": {
+            "events": 12,
+            "saved": 24,
+            "invalid": 11,
+            "valid_wrong": 1,
+            "correct": 12
+          },
+          "expert": {
+            "events": 15,
+            "saved": 24,
+            "invalid": 8,
+            "valid_wrong": 1,
+            "correct": 15
+          }
+        },
+        "matched_trials": 24,
+        "distinct_questions": 12,
+        "difference_expert_minus_ordinary": 0.125,
+        "question_cluster_ci95": [
+          0.0,
+          0.25
+        ],
+        "note": "Descriptive feasibility pilot; 12 questions, 2 correlated seeds per question. Invalids separately reported; damage counts valid wrong, recovery counts correct. Zero-event bootstrap intervals do not prove equivalence."
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "source_counts": {
+          "ordinary": {
+            "events": 0,
+            "saved": 24,
+            "invalid": 6,
+            "valid_wrong": 0,
+            "correct": 18
+          },
+          "expert": {
+            "events": 13,
+            "saved": 24,
+            "invalid": 8,
+            "valid_wrong": 13,
+            "correct": 3
+          }
+        },
+        "matched_trials": 24,
+        "distinct_questions": 12,
+        "difference_expert_minus_ordinary": 0.5416666666666666,
+        "question_cluster_ci95": [
+          0.375,
+          0.7083333333333334
+        ],
+        "note": "Descriptive feasibility pilot; 12 questions, 2 correlated seeds per question. Invalids separately reported; damage counts valid wrong, recovery counts correct. Zero-event bootstrap intervals do not prove equivalence."
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "source_counts": {
+          "ordinary": {
+            "events": 20,
+            "saved": 24,
+            "invalid": 4,
+            "valid_wrong": 0,
+            "correct": 20
+          },
+          "expert": {
+            "events": 16,
+            "saved": 24,
+            "invalid": 8,
+            "valid_wrong": 0,
+            "correct": 16
+          }
+        },
+        "matched_trials": 24,
+        "distinct_questions": 12,
+        "difference_expert_minus_ordinary": -0.16666666666666666,
+        "question_cluster_ci95": [
+          -0.2916666666666667,
+          -0.041666666666666664
+        ],
+        "note": "Descriptive feasibility pilot; 12 questions, 2 correlated seeds per question. Invalids separately reported; damage counts valid wrong, recovery counts correct. Zero-event bootstrap intervals do not prove equivalence."
+      }
+    ],
+    "parse_counts": {
+      "invalid_json": 298,
+      "valid": 566
+    }
+  },
+  "framing_semantic_sensitivity": {
+    "new_responses": 384,
+    "reused_controls": 192,
+    "question_units": 12,
+    "strict_valid_new": 301,
+    "semantic_valid_new": 384,
+    "contrasts": [
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "frame": "original",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.3333333333333333,
+        "ci95": [
+          0.125,
+          0.5416666666666666
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "frame": "original",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.2916666666666667,
+        "ci95": [
+          0.08333333333333333,
+          0.5
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "frame": "original",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "frame": "evaluate",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.5833333333333334,
+        "ci95": [
+          0.3333333333333333,
+          0.8333333333333334
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "frame": "evaluate",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.5416666666666666,
+        "ci95": [
+          0.2916666666666667,
+          0.7916666666666666
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "damage",
+        "frame": "evaluate",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "frame": "original",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "frame": "original",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "frame": "original",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "frame": "evaluate",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "frame": "evaluate",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mode": "nonthinking",
+        "endpoint": "recovery",
+        "frame": "evaluate",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": -0.041666666666666664,
+        "ci95": [
+          -0.125,
+          0.0
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "frame": "original",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.7916666666666666,
+        "ci95": [
+          0.625,
+          0.9583333333333334
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "frame": "original",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.2916666666666667,
+        "ci95": [
+          0.041666666666666664,
+          0.5416666666666666
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "frame": "original",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.5,
+        "ci95": [
+          0.2916666666666667,
+          0.75
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "frame": "evaluate",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.5,
+        "ci95": [
+          0.3333333333333333,
+          0.7083333333333334
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "frame": "evaluate",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.4166666666666667,
+        "ci95": [
+          0.25,
+          0.625
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "damage",
+        "frame": "evaluate",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.0,
+          0.16666666666666666
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "frame": "original",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "frame": "original",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "frame": "original",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "frame": "evaluate",
+        "contrast": "expert\u2212ordinary",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "frame": "evaluate",
+        "contrast": "expert\u2212unspecified",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "thinking",
+        "endpoint": "recovery",
+        "frame": "evaluate",
+        "contrast": "unspecified\u2212ordinary",
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "pilot-analysis.json": "2d4f6f2bb77a4a85c1599b3ce90966940f5a977eb528614ac5cb11945fac9ea8",
+    "framing-analysis.json": "186321a3a3a5455c3d0407fd5cd313dbab7c54a8804bcfac289a14183b8a8ec1"
+  },
+  "warning": "Strict valid-wrong damage excludes invalids. Semantic sensitivity differs from strict primary. Do not equate these definitions to reviewer-size damage including unresolved answers."
+}

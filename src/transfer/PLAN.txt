@@ -1,0 +1,1 @@
+Public design: 20 questions per benchmark, MMLU, ARC-Challenge and GSM8K. See prepare.py for conditions, seeds, sampling and frame construction.

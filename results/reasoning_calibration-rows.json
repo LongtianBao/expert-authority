@@ -1,0 +1,1 @@
+[{"model":"gpt-6.1-sol","counting_correct":6,"counting_total":6,"scheduling_correct":6,"scheduling_total":6,"overall_correct":12,"overall_total":12,"generated_tokens":41028},{"model":"claude-opus-5-5","counting_correct":2,"counting_total":6,"scheduling_correct":6,"scheduling_total":6,"overall_correct":8,"overall_total":12,"generated_tokens":12309}]

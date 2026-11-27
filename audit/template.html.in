@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expert Authority · 实验证据</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172e30;font:16px/1.6 system-ui,sans-serif}main,header{max-width:1400px;margin:auto;padding:18px clamp(14px,4vw,54px)}h1{font:600 clamp(32px,4vw,50px)/1.2 Georgia,serif;margin:10px 0}h2{margin:0 0 12px}a{color:#065f5c}header{border-bottom:1px solid #bfcec7}main{display:grid;grid-template-columns:minmax(220px,29%) minmax(0,1fr);gap:18px}article,aside,footer{background:#fff;border:1px solid #d3dbd5;border-radius:8px;padding:18px}footer{grid-column:1/-1}input,select,button{font:inherit;padding:6px;max-width:100%}input,select{border:1px solid #9eb2ac;border-radius:3px}button,summary{cursor:pointer}aside input,aside select{width:100%;margin-bottom:8px}.pick{display:block;text-align:left;border:0;border-top:1px solid #d8e2df;width:100%;background:white;padding:8px}.pick[aria-current=true]{background:#e3f2ed;border-left:4px solid #197366}small{color:#526467}.stat{font-weight:bold;color:#07665a}.limit{padding:11px;background:#faf4e8;border-left:3px solid #ba913d}.scroll{overflow:auto;max-height:470px}details{border-top:1px solid #d9e1dc;margin:7px 0}summary{padding:6px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f3;padding:10px}.toolbar{display:flex;gap:6px;flex-wrap:wrap}nav a{margin-right:12px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px 6px;border-bottom:1px solid #d3dfda;text-align:left}th{position:sticky;top:0;background:#eaf2ee}@media(max-width:750px){main{grid-template-columns:1fr}#list{max-height:210px;overflow:auto}}
+</style><header><small>Expert Authority · 公开研究档案</small><h1>实验证据审计</h1><nav><a href="#studies">实验目录</a><a href="#definitions">统计口径</a><a href="../presentation/Expert-Authority.pptx">演示文稿</a><a href="../README.md">中文导航</a></nav></header>
+<main id="studies"><aside><h2>实验目录</h2><input id="query" aria-label="搜索实验" placeholder="模型、实验或结论"><select id="category" aria-label="实验类型"><option value="">全部类型</option></select><small id="count"></small><div id="list"></div></aside><article id="detail"></article><footer id="definitions"><h2>统计口径与未完成项</h2><p>题目、变体、模型调用和试次的分母分别报告。同一题的多种措辞、两次相关重复及复用对照均不可当作独立样本。四基准按模型、基准和 episode key 去重，195 行重叠副本不重复计数。</p><p>三尺寸固定 9B 纠错器。改错统计正确初答变为错误或无法解析，改对统计错误初答变为符合答案键；缺失不补零。每题的两个重复先求均值，再按基准分层、按题配对 bootstrap 20,000 次。60 个区间都是描述性、未校正的 95% 区间。迁移实验按可判的非键回答计改错，保留未解析项；前沿小样本没有自然改对分母。</p><p>56 道开发题已经暴露；历史 9B 专家重复 1 有选择效应，硬件条件随尺寸而变。独立 240 题能力校准、留出验证和训练均未执行。证据表提供公开评分、计数和源文件指纹。受限原文与模型思维过程留在私有档案。</p></footer></main>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+'use strict';
+const {studies,tables}=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selected=13,page=0;
+for(const c of new Set(studies.map(s=>s.category)))$('category').add(new Option(c,c));
+function list(){
+ const q=$('query').value.toLowerCase().trim(),cat=$('category').value;
+ const hits=studies.map((s,i)=>i).reverse().filter(i=>{const s=studies[i];return (!cat||s.category===cat)&&[s.name,s.id,s.finding,s.denom,s.status,s.limits].join(' ').toLowerCase().includes(q)});
+ if(!hits.includes(selected))selected=hits[0];
+ $('count').textContent=hits.length+' / '+studies.length+' 项';
+ $('list').innerHTML=hits.map(i=>'<button class="pick" data-i="'+i+'" aria-current="'+(selected===i)+'"><small>'+esc(studies[i].category)+'</small><br>'+esc(studies[i].name)+'</button>').join('');
+ if(hits.length)detail();else $('detail').textContent='无匹配结果';
+}
+function tbl(name,cols,rows){return '<details class="metric"><summary>'+esc(name)+' · '+rows.length+' 行</summary><div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';}
+function metrics(i){
+ if(i===13)return tbl('端点',['角色 / 尺寸','题组 / 来源','终点 / 重复','事件 / 分母','缺失'],tables.endpoints.map(x=>[x.role+' / '+x.reviewer_size,x.family+' / '+x.source,x.endpoint+' / '+x.replicate,x.numerator+'/'+x.denominator,x.missing]))+tbl('配对对比',['左条件 − 右条件','独立题','差值（百分点）','95% 区间'],tables.contrasts.map(x=>[x.left.join('/')+' − '+x.right.join('/'),x.estimate.questions,(100*x.estimate.difference).toFixed(2),[x.estimate.lower_95,x.estimate.upper_95].map(a=>(100*a).toFixed(2)).join(' 至 ')]));
+ if(i===0)return tbl('基准指标',['模型 / 基准','模式','指标','事件 / 分母'],tables.groups.flatMap(x=>Object.entries(x.metrics).map(([k,v])=>[x.model+' / '+x.benchmark,x.mode,k,v.numerator+'/'+v.denominator])));
+ if(i===4)return tbl('迁移子组',['子集 / 基准','模式 / 来源','措辞 / 终点','事件 / 回答','未解析'],tables.transfer.map(x=>[x.subset+' / '+x.benchmark,x.mode+' / '+x.source,x.frame+' / '+x.endpoint,x.events+'/'+x.responses,x.unresolved]));
+ if(i===7)return tbl('流程筛选',['题组 / 流程','终点 / 来源','变体','正确 / 错误 / 未解析','试次'],tables.screen.map(x=>[x.family+' / '+x.procedure,x.endpoint+' / '+x.source,x.variant,[x.correct,x.wrong,x.unresolved].join('/'),x.n]));
+ return '';
+}
+function detail(){
+ const s=studies[selected];page=0;
+ $('detail').innerHTML='<small>'+esc(s.date)+'　/　'+esc(s.category)+'</small><h2>'+esc(s.name)+'</h2><div class="stat">'+esc(s.denom)+'</div><p>'+esc(s.finding)+'</p><p class="limit">'+esc(s.limits)+'</p>'+metrics(selected)+'<h3>公开证据行</h3><div class="toolbar"><input id="rowq" aria-label="筛选证据" placeholder="搜索题号、条件或字段"><button id="prev">上一页</button><button id="next">下一页</button></div><small id="rc"></small><div class="scroll" id="rows"></div><p><a id="file" href="../'+esc(s.rows_file)+'">打开此项 JSON</a></p><details><summary>原始分析文件的 SHA-256</summary><pre>'+esc(JSON.stringify(s.source_sha256,null,2))+'</pre></details>';
+ $('rowq').oninput=()=>{page=0;rows()};$('prev').onclick=()=>{page--;rows()};$('next').onclick=()=>{page++;rows()};rows();
+}
+function rows(){
+ const q=$('rowq').value.trim().toLowerCase(),r=studies[selected].rows.map((v,i)=>[v,i]).filter(([v])=>!q||JSON.stringify(v).toLowerCase().includes(q));
+ $('rc').textContent=r.length+' 条匹配 · 第 '+(r.length?page+1:0)+' / '+Math.ceil(r.length/20)+' 页';$('prev').disabled=page===0;$('next').disabled=(page+1)*20>=r.length;
+ $('rows').innerHTML=r.slice(page*20,page*20+20).map(([v,i])=>'<details><summary>第 '+(i+1)+' 行　'+esc([v.case_id||v.model||v.row_id,v.mode||v.role||v.procedure,v.endpoint||v.condition?.source].filter(Boolean).join(' · '))+'</summary><pre>'+esc(JSON.stringify(v,null,2))+'</pre></details>').join('')||'未找到证据行';
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){selected=+b.dataset.i;list()}};$('query').oninput=list;$('category').onchange=list;list();
+</script></html>

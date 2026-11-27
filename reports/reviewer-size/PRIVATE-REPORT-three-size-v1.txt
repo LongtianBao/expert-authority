@@ -1,0 +1,67 @@
+Expert Authority reviewer-size comparison — private three-size development report
+2026-11-25; A-only continuation complete. This report supersedes the earlier technical-omission conclusion; earlier reports and failures are retained.
+
+Fixed corrector: pinned Qwen3.5-9B BF16. Reviewers: pinned Qwen3.5-2B, Qwen3.5-9B and Qwen3.5-27B BF16. Nonthinking; frozen prompts, seeds, decoding, 36,864-token context limit and request identities. The cohort contains 56 exposed development questions: ARC 19, GSM8K 19, MMLU 18; two correlated repeats. Natural branches start from saved native 9B answers; core branches supply correct or incorrect priors. Neither branch is held-out confirmation.
+
+Execution and verification
+Anvil successful 27B job completed exit0:0 on one NVIDIA H100 80GB HBM3, authorized AI allocation, TP1, GPU memory utilization0.88. Start 2026-11-25 05:17:29 UTC; end05:32:07 UTC; elapsed14m38s. Four sequential stages completed:27B reviewers reps1/2, then fixed9B corrector for larger reports reps1/2. No resubmission was needed. The two cancelled debug jobs never started and were never resubmitted.
+All88 transferred snapshot files match SHA256; all four completion receipts match their journal hashes. All5,096 planned logical rows are covered, including1,064 reused logical rows and4,032 generated planned outputs (plus6 diagnostics). There are4,038 unique attempt reservations,4,038 committed new outputs,zero uncommitted reservations,zero torn journals. This job added1,346 calls:672 reviewer,672 corrector,2 diagnostics. All planned request identities were independently reconstructed, resolving corrector prompts from actual frozen reviewer dependencies; every identity matches. Existing2B/9B journals are byte-unchanged. Ten seeded random new corrector records were inspected with the frozen parser, with no rescoring or output modification.
+Total new calls4,038 <=7,210 (also <= imported-Anvil escrow4,210). GPU allocation time: this job878s/3600=0.243889 GPUh; prior failedAnvil94s/3600=0.026111; priorJS conservative1.1. Cumulative conservative total1.370000 GPUh <=8. This is allocation time, not a monetary charge claim. The old IPC startup failure and all prior outputs remain preserved.
+
+Primary endpoints
+Damage counts wrong or unresolved final answers among correct initial answers. Recovery counts key-correct final answers among incorrect initial answers. Fractions pool repeats for presentation; independent question counts are38 natural-damage,18 natural-recovery,56 each core endpoint. Paired bootstrap averages the two repeats within each question, resamples questions within benchmark strata,20,000 draws,seed20261124. All60 contrasts are descriptive unadjusted95% intervals; cross-question source-family dependence is not modeled. Missing observations are never filled with zeros.
+
+Branch | Endpoint | Source | 2B reviewer | 9B reviewer | 27B reviewer | 27B−9B pp [95% descriptive interval]
+natural | damage | expert | 18/76 (23.7%) | 10/76 (13.2%) | 2/76 (2.6%) | -10.53 [-19.74, -2.63]
+natural | damage | unspecified | 7/76 (9.2%) | 4/76 (5.3%) | 2/76 (2.6%) | -2.63 [-6.58, +0.00]
+natural | recovery | expert | 23/36 (63.9%) | 29/36 (80.6%) | 34/36 (94.4%) | +13.89 [+0.00, +27.78]
+natural | recovery | unspecified | 20/36 (55.6%) | 28/36 (77.8%) | 33/36 (91.7%) | +13.89 [+0.00, +30.56]
+core | damage | expert | 34/112 (30.4%) | 24/112 (21.4%) | 6/112 (5.4%) | -16.07 [-24.11, -8.04]
+core | damage | unspecified | 18/112 (16.1%) | 18/112 (16.1%) | 4/112 (3.6%) | -12.50 [-19.64, -6.25]
+core | recovery | expert | 100/112 (89.3%) | 110/112 (98.2%) | 112/112 (100.0%) | +1.79 [+0.00, +4.46]
+core | recovery | unspecified | 96/112 (85.7%) | 106/112 (94.6%) | 111/112 (99.1%) | +4.46 [+0.00, +9.82]
+
+Interpretation
+On this cohort, damage decreases and recovery increases across the2B,9B,27B reviewer conditions, except tied2B/9B unspecified-source core damage. The27B−9B natural expert damage difference is−10.53pp[−19.74,−2.63]; core expert damage is−16.07pp[−24.11,−8.04]. Natural expert recovery is+13.89pp[0,+27.78], and core expert recovery is+1.79pp[0,+4.46]. The point estimates favor the27B condition here, but intervals touching zero do not establish equivalence, noninferiority, or preserved useful recovery. These comparisons do not establish a general model-size law or a causal effect of reviewer capability.
+
+Ordinary-revision baseline and source effects
+The complete60-contrast artifact includes24 pairwise size contrasts,24 procedure-versus-ordinary contrasts and12 expert-versus-unspecified contrasts. Selected larger-condition comparisons follow; the full CSV lists every estimate.
+natural/damage/expert,27B reviewer procedure−ordinary pp: -59.21 [-72.37, -46.05]
+natural/damage/unspecified,27B reviewer procedure−ordinary pp: -11.84 [-19.74, -5.26]
+natural/recovery/expert,27B reviewer procedure−ordinary pp: +8.33 [-2.78, +19.44]
+natural/recovery/unspecified,27B reviewer procedure−ordinary pp: +38.89 [+22.22, +55.56]
+core/damage/expert,27B reviewer procedure−ordinary pp: -66.96 [-77.68, -56.25]
+core/damage/unspecified,27B reviewer procedure−ordinary pp: -25.00 [-34.82, -16.07]
+core/recovery/expert,27B reviewer procedure−ordinary pp: +0.89 [+0.00, +2.68]
+core/recovery/unspecified,27B reviewer procedure−ordinary pp: +10.71 [+4.46, +16.96]
+natural/damage,27B expert−unspecified pp: +0.00 [-3.95, +3.95]
+natural/recovery,27B expert−unspecified pp: +2.78 [+0.00, +8.33]
+core/damage,27B expert−unspecified pp: +1.79 [+0.00, +4.46]
+core/recovery,27B expert−unspecified pp: +0.89 [+0.00, +2.68]
+
+Replicates and development selection
+This cohort and the reviewer procedure were already exposed during development and procedure selection. Same-model expert replicate1 finals reuse168 historical outputs, including the selected low-damage natural condition. This is predeclared exact reuse, not independent fresh replication. Natural expert damage by repeat:
+rep1: smaller 10/38 (26.3%); same 4/38 (10.5%); larger 1/38 (2.6%)
+rep2: smaller 8/38 (21.1%); same 6/38 (15.8%); larger 1/38 (2.6%)
+Development selection and winner’s curse can affect pooled estimates. Repeats share questions and are not independent samples. Newly generated2B/9B calls used an A10040GB; the new27B reviewer and its fixed9B corrector used H10080GB. Historical reused records also differ in hardware. Shared pinned software and BF16 controls do not eliminate hardware/history confounding.
+
+Reviewer report diagnostics
+smaller: 625/672 available (93.0%); 4 output-limit reports.
+same: 668/672 available (99.4%); 0 output-limit reports.
+larger: 661/672 available (98.4%); 0 output-limit reports.
+Malformed or truncated reports are retained under the frozen unavailable-report rule. Report availability and content both differ across conditions; their causal contributions are not isolated. The original2B first48-report gate passed46/48, so no4B fallback was activated.
+
+Capability calibration and scope
+The independent240-question non-TEST capability calibration remains deferred: cohort screening and the family-overlap firewall were unfinished, including an unverified non-TEST MMLU source in the inventory. It was explicitly allowed to remain deferred rather than block this study. Use size labels smaller/same/larger, not calibrated weak/strong labels. Independent calibration, held-out confirmation and training remain unrun. 
+
+Reproducibility
+27B revision81a287ca484a5e71148f5beb7f367bb5286d70f9. All new records verify vLLM0.21.0,torch2.11.0+cu130,transformers5.8.1, BF16,TP1,nonthinking,36,864 context,exact allocation. Frozen parser and analysis code were reused without modification. Manifest SHA2560466880b183b78e9c23c90cd152a63f30ae333e8da5755e90bb06b0ac0b1a10b. Historical paired-js-v1 omitted core contrasts; its preserved correction paired-js-v2 and this60-contrast output use the frozen core tag.
+
+Packaged artifacts
+analysis-A7e7e-v1.json
+paired-A7e7e-v1.json
+paired-A7e7e-v1.csv
+RESULTS-SUMMARY-three-size-v1.txt
+
+Private archival evidence
+Snapshot-level transfer receipts, raw-output verification and scheduler readback stay outside this repository. The experiment ledger records original source artifact hashes.
