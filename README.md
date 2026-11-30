@@ -7,7 +7,7 @@
 | 想核对的内容 | 入口 |
 |---|---|
 | 浏览全部 14 项记录，筛选实验，点击逐条查看评分与缺失 | [下载整个版本](https://github.com/LongtianBao/expert-authority/archive/refs/tags/v1.0.zip)，解压后双击 [audit/index.html](audit/index.html) |
-| 课程报告，7 页主讲约 6 分钟，另有 10 页附录 | [下载可编辑 PPTX](https://raw.githubusercontent.com/LongtianBao/expert-authority/v1.0/presentation/Expert-Authority.pptx) · [逐页讲稿](presentation/README.md) |
+| 课程报告，共 7 页，约 6 分钟 | [下载可编辑 PPTX](https://raw.githubusercontent.com/LongtianBao/expert-authority/v1.0/presentation/Expert-Authority.pptx) · [逐页讲稿](presentation/README.md) |
 | 从四基准、控制实验读到开发集筛选 | [实验目录](results/studies.json) · [实验报告与证据指纹](reports/EXPERIMENTS.md) |
 | 单独核查三尺寸实验 | [设计行与评分](results/reviewer_size-rows.json) · [72 个端点](results/endpoints.json) · [60 个配对对比](results/contrasts.json) |
 | 判断哪些结果可以复算，哪些输入须另行取得 | [数据来源与排除清单](docs/DATA.md) · [复现步骤](docs/REPRODUCE.md) · [术语表](docs/TERMINOLOGY.md) |
